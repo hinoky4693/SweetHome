@@ -72,9 +72,9 @@ public class KakaoOauth implements Oauth {
 			    entity,
 			    new ParameterizedTypeReference<Map<String, String>>() {}
 			);
-        System.out.println("4.토큰재발급 응답(body):" + responseEntity.getBody().toString());
+        // Sensitive authentication data must not be logged.
         String accessToken= responseEntity.getBody().get("access_token");
-        System.out.println("4.토큰요청 응답(갱신된access_token): " + accessToken);
+        // Sensitive authentication data must not be logged.
         return accessToken;
 	}
 
@@ -90,7 +90,7 @@ public class KakaoOauth implements Oauth {
 	    HttpEntity<String> userInfoEntity = new HttpEntity<>(headers);
 
 	    ResponseEntity<Map> userinfoResponse = restTemplate.exchange(ENDPOINT_URL_USERINFO, HttpMethod.GET, userInfoEntity, Map.class);
-	    System.out.println("5.유저정보 응답:" + userinfoResponse.toString());
+	    // Sensitive authentication data must not be logged.
 
 	    // 유저 정보 추출
 	    Map<String, Object> userinfoMap = userinfoResponse.getBody();
@@ -121,7 +121,7 @@ public class KakaoOauth implements Oauth {
 				    entity,
 				    new ParameterizedTypeReference<Map<String, String>>() {}
 				);
-			System.out.println("5.유저정보 응답:" + responseEntity.getBody().toString());
+			// Sensitive authentication data must not be logged.
 			return false; // 요청 성공 -> 토큰 유효
 		} catch (HttpClientErrorException e) {
 			if (e.getStatusCode().value() == 401) {
@@ -153,8 +153,8 @@ public class KakaoOauth implements Oauth {
 	    Map<String, String> bodyMap = tokenResponse.getBody();
 	    String accessToken = (String) bodyMap.get("access_token");
 
-	    System.out.println("2.토큰 응답(body): " + tokenResponse.toString());
-	    System.out.println("2.토큰 응답(token): " + accessToken);
+	    // Sensitive authentication data must not be logged.
+	    // Sensitive authentication data must not be logged.
 	    return bodyMap;
 	}
 

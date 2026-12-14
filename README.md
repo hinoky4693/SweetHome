@@ -1,61 +1,50 @@
-#  Spring Legacy MVC - Project-SweetHome
-Spring4.0 Legacy MVC  + Restful Service 웹사이트 프로젝트
+# SweetHome | 지역 추천 및 커뮤니티
 
+서울에서 독립 생활을 준비하는 사용자를 위한 지역 추천 웹 서비스입니다. 지도 기반 지역 추천과 커뮤니티를 함께 제공하는 3인 교육 팀 프로젝트입니다.
 
-## 🖥️ 프로젝트 소개
-서울에 혼자 상경하는 여성들이 살기좋은 동네를 추천해주는 웹 페이지
-<br>
+| 구분 | 내용 |
+| --- | --- |
+| 설계 | 2024.07.08 ~ 07.14 |
+| 개발 | 2024.07.15 ~ 07.22 |
+| 기술 | Java 8 기준, Spring MVC 4, MyBatis, Oracle, Maven |
+| 개인 담당 | 커뮤니티, 게시판, 관리자 페이지 |
 
-## 🕰️ 문서작성 및 설계 기간
-* 24.07.08(월) - 24.07.14(일)
+## My Contributions
 
-## 🕰️ 개발 기간
-* 24.07.15(월) - 24.07.22(월)
+- 게시판별 게시글 조회, 작성, 수정, 삭제
+- 게시글 검색 및 페이징
+- 댓글 조회 및 삭제
+- 관리자 페이지의 게시글 조회 및 삭제 기능
 
-### 🧑‍🤝‍🧑 맴버구성 및 역할
- - 팀장  : 이원혁 - 지도 페이지
- - 팀원  : 박정현 - 커뮤니티, 게시판, 관리자페이지
- - 팀원  : 원성진 - 로그인, 회원가입, 마이페이지
+## Architecture
 
-### ⚙️ 개발 환경
-- JAVA SE 1.8
-- `JDK 11.0.1`
-- **IDE** : Eclipse
-- **Database** : Oracle DB(11xe)
+```mermaid
+flowchart LR
+    U[Web Client] --> C[Spring MVC Controller]
+    C --> S[Service]
+    S --> M[MyBatis Mapper]
+    M --> D[(Oracle)]
+```
 
-## 📌 주요 기능
-#### 회원가입
-- local회원가입, oauth 회원가입(GOOGLE/KAKAO/NAVER)
-- 이메일 인증, 카카오 우편검색 회원가입 유효성 검사
+## Code Guide
 
-#### 로그인
-- 로그인 유효성 검사
-- 관리자 / 일반유저 구분
-- local 로그인 / oauth 로그인(GOOGLE/KAKAO/NAVER)
+- [BoardController](spring_team_prj/src/main/java/com/sweetHome/ctl/BoardController.java)
+- [BoardServiceImpl](spring_team_prj/src/main/java/com/sweetHome/svc/BoardServiceImpl.java)
+- [PagingUtil](spring_team_prj/src/main/java/com/sweetHome/common/PagingUtil.java)
+- [AdminController](spring_team_prj/src/main/java/com/sweetHome/ctl/AdminController.java)
 
-#### 마이 페이지
-- 회원정보 변경
-- 내가 쓴 게시글 조회
-- 내가 쓴 댓글 조회
+## Team Features
 
-#### 지도 페이지
-- 카카오 지도 api를 이용하여 지도 생성
-- 생성된 지도에서 검색 기능
-- 분기별로 업데이트 되는 DB 데이터와 opan api에서 실시간으로 받는 데이터를 가지고 추천 지역 계산
-- 유저가 선택한 요인별로 가중치값이 계산되어 가장 높은 자치구를 추천
-- 추천된 자치구를 클릭하면 네이버, 부동산, 직방의 검색 페이지로 이동
+지도 기반 지역 추천, 회원가입 및 로그인, 마이페이지와 커뮤니티로 구성됩니다. 지도와 인증 기능은 팀 전체 구현이며 개인 단독 기여로 표기하지 않습니다.
 
-#### 커뮤니티
-- 게시판 선택
-- 게시글 조회 / 작성 / 수정 / 삭제
-- 댓글 조회 / 삭제
-- 검색
-- 게시글 페이징
+## Project Notes
 
-#### 관리자 페이지
-- 전체 게시글 조회 / 전체 게시글 삭제
+초기 Spring MVC 학습 프로젝트로, 이후 Spring Boot 기반 백엔드 개발을 위한 기초가 되었습니다. 실행에는 Oracle DB 및 외부 API 설정이 필요합니다.
 
-## Git컨벤션
+<details>
+<summary>기존 프로젝트 협업 규칙</summary>
+
+### Git컨벤션
 제목과 본문을 빈 행으로 구분한다. -> git bash기준 (git commit -m “제목” -m “본문내용”)
 제목의 첫 글자는 대문자로 작성한다.
 제목 끝에는 마침표를 넣지 않는다.
@@ -83,7 +72,7 @@ Feat : 로그인 기능 추가 (상세내용)
 최고 주의사항 : 퇴근커밋 절대금지. 몰아서 커밋하지말고 한가지 작업이 끝나면 반드시 커밋할것.
 이유 : 나중에 특정 상태로 되돌리거나 변경사항 확인하는데 작업분류가 명확하지 않으면 보기 힘들기 때문입니다.
 
-# 브랜치 명명 규칙
+### 브랜치 명명 규칙
 main : 배포 가능한 상태의 코드가 있는 브랜치.
 develop: 개발 중인 코드가 있는 브랜치.
 feature/: 새로운 기능을 개발할 때 사용.
@@ -100,3 +89,6 @@ bugfix/: 개발 중인 코드에서 발견된 버그를 수정할 때 사용.
 feature/user-login (유저 로그인 기능 추가)
 hotfix/profile-update (프로필 업데이트 기능 긴급 버그 수정)
 bugfix/board-redesign (게시글 디자인 버그 수정)
+
+
+</details>

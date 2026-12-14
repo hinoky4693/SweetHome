@@ -101,9 +101,9 @@ public class GoogleOauth implements Oauth {
 		    new ParameterizedTypeReference<Map<String, String>>() {}
 		);		
 		this.ACCESS_TOKEN = (String)responseEntity.getBody().get("access_token");
-		System.out.println("GoogleOauth.requestAccessToken() accessToken:"+ this.ACCESS_TOKEN);
+		// Sensitive authentication data must not be logged.
 		if (responseEntity.getStatusCode() == HttpStatus.OK) 
-			System.out.println(responseEntity.getBody().toString());
+			// Sensitive authentication data must not be logged.
 		
 		//			--------------------------------------------------			
 		//			방법2) GoogleRequestVo  Builder + Entity에 담아서 꺼내기
@@ -143,7 +143,7 @@ public class GoogleOauth implements Oauth {
 			    entity,
 			    new ParameterizedTypeReference<Map<String, String>>() {}
 			);		
-		System.out.println("4.유저정보 응답:" +responseEntity.getBody().toString());    
+		// Sensitive authentication data must not be logged.
 		  // 유저 정보 추출
 
 	    // 필요한 정보만 추출하여 반환할 맵 생성
@@ -152,7 +152,7 @@ public class GoogleOauth implements Oauth {
 	    result.put("email", (String) responseEntity.getBody().get("email"));
 	    result.put("name", (String) responseEntity.getBody().get("name"));
 	    result.put("picture", (String) responseEntity.getBody().get("picture"));
-	    System.out.println(result.toString());
+	    // Sensitive authentication data must not be logged.
 	    return result;
 	}
 
@@ -175,9 +175,9 @@ public class GoogleOauth implements Oauth {
 			    entity,
 			    new ParameterizedTypeReference<Map<String, String>>() {}
 			);
-        System.out.println("4.토큰재발급 응답(body):" + responseEntity.getBody().toString());
+        // Sensitive authentication data must not be logged.
         String accessToken= responseEntity.getBody().get("access_token");
-        System.out.println("4.토큰요청 응답(갱신된access_token): " + accessToken);
+        // Sensitive authentication data must not be logged.
         return accessToken;
 	}
 
@@ -198,7 +198,7 @@ public class GoogleOauth implements Oauth {
 				    entity,
 				    new ParameterizedTypeReference<Map<String, String>>() {}
 				);
-			System.out.println("5.유저정보 응답:" + responseEntity.getBody().toString());
+			// Sensitive authentication data must not be logged.
 			return false; // 요청 성공 -> 토큰 유효
 		} catch (HttpClientErrorException e) {
 			if (e.getStatusCode().value() == 401) {

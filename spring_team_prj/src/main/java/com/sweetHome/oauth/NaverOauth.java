@@ -68,9 +68,9 @@ public class NaverOauth implements Oauth {
 			    entity,
 			    new ParameterizedTypeReference<Map<String, String>>() {}
 			);
-        System.out.println("4.토큰재발급 응답(body):" + responseEntity.getBody().toString());
+        // Sensitive authentication data must not be logged.
         String accessToken= responseEntity.getBody().get("access_token");
-        System.out.println("4.토큰요청 응답(갱신된access_token): " + accessToken);
+        // Sensitive authentication data must not be logged.
         return accessToken;
 	}
 
@@ -107,7 +107,7 @@ public class NaverOauth implements Oauth {
 		result.put("phone", (String) responseBody.get("mobile"));
 
 		// 결과 출력
-		System.out.println(result.toString());
+		// Sensitive authentication data must not be logged.
 
 		    return result;
 	}
@@ -128,7 +128,7 @@ public class NaverOauth implements Oauth {
 				    entity,
 				    new ParameterizedTypeReference<Map<String, String>>() {}
 				);
-			System.out.println("5.유저정보 응답:" + responseEntity.getBody().toString());
+			// Sensitive authentication data must not be logged.
 			return false; // 요청 성공 -> 토큰 유효
 		} catch (HttpClientErrorException e) {
 			if (e.getStatusCode().value() == 401) {
@@ -152,11 +152,11 @@ public class NaverOauth implements Oauth {
         bodys.add("grant_type"		, "authorization_code");
         bodys.add("redirect_uri"	, CALLBACK_URL);
         bodys.add("state"			, state);
-        System.out.println(code);
+        // Sensitive authentication data must not be logged.
         System.out.println(CLIENT_ID);
-        System.out.println(CLIENT_PW);
+        // Sensitive authentication data must not be logged.
         System.out.println(CALLBACK_URL);
-        System.out.println(state);
+        // Sensitive authentication data must not be logged.
     	// HttpEntity (헤더+바디) 생성
         HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(bodys, headers);
         
@@ -164,8 +164,8 @@ public class NaverOauth implements Oauth {
 		ResponseEntity<Map> tokenResponse = restTemplate.exchange(ENDPOINT_URL_TOKEN, HttpMethod.POST, entity, Map.class);
 		Map<String, String> bodyMap = tokenResponse.getBody();
 		String accessToken = (String) bodyMap.get("access_token");
-		System.out.println("2.토큰 응답(body): "  + bodyMap.toString());
-		System.out.println("2.토큰 응답(token): " + accessToken);
+		// Sensitive authentication data must not be logged.
+		// Sensitive authentication data must not be logged.
 		   
         
 		return bodyMap;
